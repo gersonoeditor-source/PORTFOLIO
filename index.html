@@ -449,7 +449,7 @@
 
    Campos:
      id      ID do vídeo no YouTube (a parte depois de ?v= ou de /shorts/)
-     niche   um de NICHES (gameplay, vlogs, anime, storytelling, podcast, react)
+     niche   um de NICHES (gameplay, vlogs, anime, storytelling, podcast, react, outros)
      format  'horizontal' ou 'vertical'
      pin     (opcional) pin:true deixa o vídeo sempre no começo da lista.
              Os fixados aparecem na ordem em que você os escreveu aqui;
@@ -475,7 +475,7 @@ const HERO_VIDEO = {
 
 // Ordem dos filtros de nicho. Para criar um nicho novo, adicione aqui
 // e crie a chave niche_<nome> nos dois idiomas em TEXTOS.
-const NICHES = ['gameplay', 'vlogs', 'anime', 'storytelling', 'podcast', 'react'];
+const NICHES = ['gameplay', 'vlogs', 'anime', 'storytelling', 'podcast', 'react', 'outros'];
 
 const VIDEOS = [
   /* ---------- HORIZONTAIS ---------- */
@@ -547,7 +547,7 @@ const ORDERED_VIDEOS = [...PINNED, ...UNPINNED];
       portfolio_text:"Um recorte do que já saiu daqui. Filtra por formato e por nicho.",
       format_horizontal:"Horizontal", format_vertical:"Vertical",
       niche_all:"Todos", niche_gameplay:"Gameplay", niche_vlogs:"Vlogs", niche_anime:"Anime",
-      niche_storytelling:"Storytelling", niche_podcast:"Podcast", niche_react: "React",
+      niche_storytelling:"Storytelling", niche_podcast:"Podcast", niche_react: "React", niche_outros: "Outros",
       grid_empty:"Ainda não há vídeos nesse filtro.",
       about_title:"Sobre",
       about_p1:"<strong>Eu sou o Nero.</strong> Edito videos para a internet a mais de 4 anos. Ja trabalhei com diversos clientes diferentes, tanto em nicho quanto tamanho.",
@@ -574,7 +574,7 @@ const ORDERED_VIDEOS = [...PINNED, ...UNPINNED];
       portfolio_text:"A slice of what's come out of here. Filter by format and by niche.",
       format_horizontal:"Horizontal", format_vertical:"Vertical",
       niche_all:"All", niche_gameplay:"Gameplay", niche_vlogs:"Vlogs", niche_anime:"Anime",
-      niche_storytelling:"Storytelling", niche_podcast:"Podcast", niche_react: "React",
+      niche_storytelling:"Storytelling", niche_podcast:"Podcast", niche_react: "React", niche_outros: "Other",
       grid_empty:"No videos in this filter yet.",
       about_title:"About",
       about_p1:"<strong>I'm Nero.</strong> I edit video for the internet — YouTube, Twitch clips, vertical, whatever it takes. I've cut content for big creators and for people just starting out, and I treat both the same way: I watch the full footage before deciding what stays.",
