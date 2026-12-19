@@ -434,13 +434,15 @@
    ---------------------------------------------------------------------
    Cada vídeo é uma linha em VIDEOS:
 
-     { id:'ID_DO_YOUTUBE', niche:'gameplay', format:'horizontal' lang:['pt'] or lang:['en'] }
-    
+     { id:'ID_DO_YOUTUBE', niche:'gameplay', format:'horizontal' }
 
    Campos:
      id      ID do vídeo no YouTube (a parte depois de ?v= ou de /shorts/)
-     niche   um de NICHES (gameplay, vlogs, anime, storytelling, podcast)
+     niche   um de NICHES (gameplay, vlogs, anime, storytelling, podcast, react)
      format  'horizontal' ou 'vertical'
+     pin     (opcional) pin:true deixa o vídeo sempre no começo da lista.
+             Os fixados aparecem na ordem em que você os escreveu aqui;
+             todos os outros são embaralhados a cada visita.
      langs   (opcional) em quais idiomas o vídeo aparece: ['pt'], ['en'] ou
              ['pt','en']. Se você NÃO colocar, aparece nos dois idiomas.
 
@@ -450,8 +452,8 @@
        thumb:'img/capa.jpg', niche:'vlogs', format:'horizontal', langs:['en'] }
 
    Exemplos:
-     { id:'abc123', niche:'anime', format:'vertical', langs:['pt'] }   // só no site em português
-     { id:'xyz789', niche:'anime', format:'vertical', langs:['en'] }   // só no site em inglês
+     { id:'abc123', niche:'anime', format:'vertical', pin:true }       // sempre em primeiro
+     { id:'xyz789', niche:'anime', format:'vertical', langs:['pt'] }   // só no site em português
    ===================================================================== */
 
 // Vídeo do hero (demoreel). Pode ser um diferente por idioma.
@@ -468,30 +470,29 @@ const VIDEOS = [
   /* ---------- HORIZONTAIS ---------- */
   { id:'t0mdqpOeC6s',  niche:'storytelling', format:'horizontal' },
   { id:'CR1pQ_Vn6Jo',  niche:'storytelling', format:'horizontal' },
-  { id:'m81fSzFMRmc',  niche:'gameplay', format:'horizontal' },
-  { id:'A_IDOs39u4o',  niche:'gameplay', format:'horizontal' },
-  { id:'u5K801QciI8',  niche:'gameplay', format:'horizontal' },
-  { id:'Ydyl83zWv68',  niche:'gameplay', format:'horizontal' },
-  { id:'7hUfuBLI4gU',  niche:'vlogs',    format:'horizontal' },
-  { id:'R2K3-s4ThlM',  niche:'vlogs',    format:'horizontal' },
-  { id:'bFDzKrjvHvo',  niche:'vlogs',    format:'horizontal' },
-  { id:'6mHPPVrp2js',  niche:'vlogs',    format:'horizontal' },
-  { id:'3LfdvZooUdo',  niche:'vlogs',    format:'horizontal' },
-  { id:'XaWPPnevSHw',  niche:'vlogs',    format:'horizontal' },
-  { id:'DmV9K_uNFXc',  niche:'vlogs',    format:'horizontal' },
-  { id:'4tll9cV4TIs',  niche:'vlogs',    format:'horizontal' },
-  { id:'9S3RfJvOwWk',  niche:'react', format:'horizontal'},
-  { id:'v54JkhiTSgQ',  niche:'vlogs', format:'horizontal' },  
-  { id:'s-dthYY1mQU',  niche:'gameplay', format:'horizontal' },
-  { id:'v54JkhiTSgQ',  niche:'vlogs',    format:'horizontal' },
-  { id:'FgP16GUatCs',  niche:'vlogs',    format:'horizontal' },
-  { id:'_MbCUv6ipDA',  niche:'anime',    format:'horizontal' },
+  { id:'m81fSzFMRmc',  niche:'gameplay',     format:'horizontal' },
+  { id:'A_IDOs39u4o',  niche:'gameplay',     format:'horizontal' },
+  { id:'u5K801QciI8',  niche:'gameplay',     format:'horizontal' },
+  { id:'Ydyl83zWv68',  niche:'gameplay',     format:'horizontal' },
+  { id:'7hUfuBLI4gU',  niche:'vlogs',        format:'horizontal' },
+  { id:'R2K3-s4ThlM',  niche:'vlogs',        format:'horizontal' },
+  { id:'bFDzKrjvHvo',  niche:'vlogs',        format:'horizontal' },
+  { id:'6mHPPVrp2js',  niche:'vlogs',        format:'horizontal' },
+  { id:'3LfdvZooUdo',  niche:'vlogs',        format:'horizontal' },
+  { id:'XaWPPnevSHw',  niche:'vlogs',        format:'horizontal' },
+  { id:'DmV9K_uNFXc',  niche:'vlogs',        format:'horizontal' },
+  { id:'4tll9cV4TIs',  niche:'vlogs',        format:'horizontal' },
+  { id:'9S3RfJvOwWk',  niche:'react',        format:'horizontal' },
+  { id:'v54JkhiTSgQ',  niche:'vlogs',        format:'horizontal' },
+  { id:'s-dthYY1mQU',  niche:'gameplay',     format:'horizontal' },
+  { id:'FgP16GUatCs',  niche:'vlogs',        format:'horizontal' },
+  { id:'_MbCUv6ipDA',  niche:'anime',        format:'horizontal' },
   { id:'vhljKePImKQ',  niche:'storytelling', format:'horizontal' },
   { id:'h4IK9U7npPk',  niche:'storytelling', format:'horizontal' },
 
 
   /* ---------- VERTICAIS ---------- */
-  { id:'0hsE30-M6_k',  niche:'gameplay', format:'vertical'},
+  { id:'0hsE30-M6_k',  niche:'gameplay', format:'vertical' },
   { id:'3-JCOvaV3PQ',  niche:'anime',    format:'vertical' },
   { id:'axvuiXMCTsE',  niche:'anime',    format:'vertical' },
   { id:'MGFgytiIqi0',  niche:'gameplay', format:'vertical' },
@@ -501,6 +502,23 @@ const VIDEOS = [
   { id:'k9nmCOjVR6c',  niche:'podcast',  format:'vertical' },
   { id:'hZsaiaQCI3o',  niche:'gameplay', format:'vertical' },
 ];
+
+/* Embaralha os vídeos a cada visita.
+   Vídeos com pin:true ficam sempre no começo (na ordem em que foram escritos);
+   o resto é misturado aleatoriamente. A mistura acontece uma vez por
+   carregamento da página, então trocar de filtro/idioma não reembaralha. */
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const PINNED         = VIDEOS.filter(v => v.pin);
+const UNPINNED       = shuffle(VIDEOS.filter(v => !v.pin));
+const ORDERED_VIDEOS = [...PINNED, ...UNPINNED];
 
 
 /* =====================================================================
@@ -583,8 +601,9 @@ const getThumbUrl = (video) => video.thumb || `https://img.youtube.com/vi/${vide
 const getEmbedUrl = (video) => video.embed || `https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`;
 
 // Vídeos do idioma atual (sem `langs` = aparece em todos os idiomas)
+// Usa ORDERED_VIDEOS: fixados primeiro, resto embaralhado
 const videosForCurrentLang = () =>
-  VIDEOS.filter(video => !video.langs || video.langs.includes(state.lang));
+  ORDERED_VIDEOS.filter(video => !video.langs || video.langs.includes(state.lang));
 
 
 /* =====================================================================
