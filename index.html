@@ -190,9 +190,9 @@ nav .right{display:flex;align-items:center;gap:14px}
 .polaroid .ph{aspect-ratio:1;background:url('3coQc3NL_400x400.jpg') center/cover var(--paper-2);border:2px solid var(--ink)}
 .polaroid .cap{position:absolute;bottom:10px;left:14px;font-family:'VT323',monospace;font-size:22px}
 .about p{max-width:56ch;margin:0 0 14px;font-size:16px}
-.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
 .nc{position:relative;background:var(--white);border:3px solid var(--ink);padding:28px 22px 18px;box-shadow:7px 7px 0 var(--ink)}
-.nc:nth-child(1){transform:rotate(-1.4deg)}.nc:nth-child(2){transform:rotate(1deg) translateY(8px)}.nc:nth-child(3){transform:rotate(-.6deg)}
+.nc:nth-child(3n+1){transform:rotate(-1.4deg)}.nc:nth-child(3n+2){transform:rotate(1deg) translateY(8px)}.nc:nth-child(3n){transform:rotate(-.6deg)}
 .nc .tape{top:-13px;left:calc(50% - 48px)}
 .nc blockquote{margin:10px 0 18px;font-size:15px}
 .nc .who{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:21px}
@@ -283,11 +283,7 @@ nav .right{display:flex;align-items:center;gap:14px}
   <section id="depoimentos">
     <h2 class="title anton" data-i18n="testi_t"></h2>
     <p class="sub" data-i18n="testi_sub"></p>
-    <div class="notes">
-      <div class="nc"><span class="tape"></span><div class="stars">★★★★★</div><blockquote data-i18n="q1"></blockquote><div class="who">Lorde Nero</div><small data-i18n="s1"></small></div>
-      <div class="nc"><span class="tape"></span><div class="stars">★★★★★</div><blockquote data-i18n="q2"></blockquote><div class="who">Mrprincejr</div><small data-i18n="s2"></small></div>
-      <div class="nc"><span class="tape"></span><div class="stars">★★★★★</div><blockquote data-i18n="q3"></blockquote><div class="who">Katreis</div><small data-i18n="s3"></small></div>
-    </div>
+    <div class="notes" id="notes"></div>
   </section>
 
   <section id="contato">
@@ -317,7 +313,7 @@ nav .right{display:flex;align-items:center;gap:14px}
 
 <script>
 /* =====================================================================
-   ÍNDICE: 1. VÍDEOS (edite aqui) · 2. TEXTOS PT/EN · 3. SITE
+   ÍNDICE: 1. VÍDEOS, CLIENTES E FEEDBACKS (edite aqui) · 2. TEXTOS PT/EN · 3. SITE
    ===================================================================== */
 
 /* =====================================================================
@@ -370,6 +366,42 @@ const CLIENTS = [
   {name:'Katreis',    handle:'@katreiss', subs:254000}
 ];
 
+/* ---------- FEEDBACKS / DEPOIMENTOS (edite aqui) ----------
+   Para adicionar um novo, basta copiar um bloco {...} e colar embaixo.
+   Exemplo:
+   {
+     who: 'Nome do Cliente',
+     stars: 5,
+     pt: { quote: 'Texto em português.', sub: '10 mil inscritos · via YT Jobs' },
+     en: { quote: 'Text in English.',    sub: '10K subscribers · via YT Jobs' }
+   }, */
+const FEEDBACKS = [
+  {
+    who: 'Mrprincejr',
+    stars: 5,
+    pt: {
+      quote: 'Sempre entrega o vídeo no melhor nível possível no menor tempo. Mesmo com prazo apertado e revisão em cima da hora, sai tudo certo — com qualidade.',
+      sub: '469 inscritos · via YT Jobs'
+    },
+    en: {
+      quote: "Nero is the kind of editor who's always ready to make your video the best it can be in the shortest time possible. Even with a tight deadline and revisions along the way, he still delivers on time, with outstanding quality.",
+      sub: '469 subscribers · via YT Jobs'
+    }
+  },
+  {
+    who: 'Katreis',
+    stars: 5,
+    pt: {
+      quote: 'Adorei o serviço.',
+      sub: '254 mil inscritos · via YT Jobs'
+    },
+    en: {
+      quote: 'Loved the service.',
+      sub: '254K subscribers · via YT Jobs'
+    }
+  }
+];
+
 /* =====================================================================
    2. TEXTOS
    ===================================================================== */
@@ -390,9 +422,6 @@ pt:{
  about_p2:'Se seu nicho não está no portfólio, me chama aqui embaixo que eu te passo um exemplo específico pra você antes de fecharmos qualquer coisa!',
  about_cta:'Fala comigo',
  testi_t:'O que <em>dizem</em>', testi_sub:'Direto do YT Jobs.',
- s1:'1,49 mil inscritos · via YT Jobs', q1:'Desde que virou meu editor, meu canal subiu muito.',
- s2:'469 inscritos · via YT Jobs', q2:'Sempre entrega o vídeo no melhor nível possível no menor tempo. Mesmo com prazo apertado e revisão em cima da hora, sai tudo certo — com qualidade.',
- s3:'254 mil inscritos · via YT Jobs', q3:'Adorei o serviço.',
  final_t:'Manda o <em>material.</em>', final_sub:'Resposta rápida, sem enrolar. Fala comigo no WhatsApp e a gente alinha o formato, o prazo e o valor.',
  order_t:'Fale comigo no WhatsApp', live:'Disponível para novos projetos', type_lbl:'* Tipo de projeto:',
  types:['Vídeo longo','Vertical / Shorts','Gameplay','Outro'], go:'♥ Conversar no WhatsApp',
@@ -414,9 +443,6 @@ en:{
  about_p2:"If your niche isn't in the portfolio yet, I'll put together a demo reel for it before we close anything.",
  about_cta:'Get in touch',
  testi_t:'What people <em>say</em>', testi_sub:'Straight from YT Jobs.',
- s1:'1.49K subscribers · via YT Jobs', q1:'Since he became my editor my channel has grown a lot.',
- s2:'469 subscribers · via YT Jobs', q2:"Nero is the kind of editor who's always ready to make your video the best it can be in the shortest time possible. Even with a tight deadline and revisions along the way, he still delivers on time, with outstanding quality.",
- s3:'254K subscribers · via YT Jobs', q3:'Loved the service.',
  final_t:'Send your <em>material.</em>', final_sub:"Quick reply, no runaround. Message me on WhatsApp and we'll sort out format, deadline and price.",
  order_t:'Talk to me on WhatsApp', live:'Available for new projects', type_lbl:'* Project type:',
  types:['Long-form','Vertical / Shorts','Gameplay','Other'], go:'♥ Chat on WhatsApp',
@@ -555,6 +581,21 @@ function drawClients() {
   })();
 })();
 
+/* --- feedbacks --- */
+function renderFeedbacks() {
+  $('#notes').innerHTML = FEEDBACKS.map(f => {
+    const x = f[st.lang] || f.pt || f.en;
+    return `
+      <div class="nc">
+        <span class="tape"></span>
+        <div class="stars">${'★'.repeat(f.stars ?? 5)}</div>
+        <blockquote>${esc(x.quote)}</blockquote>
+        <div class="who">${esc(f.who)}</div>
+        <small>${esc(x.sub)}</small>
+      </div>`;
+  }).join('');
+}
+
 /* --- contato: chips preenchem a mensagem do WhatsApp --- */
 function drawContact() {
   const t = T();
@@ -575,7 +616,7 @@ function setLang(lang) {
   $('#mq').textContent = (t.words.concat(t.mq).map(x => x.toUpperCase()).join(' ★ ') + ' ★ ゴゴゴゴ ★ ').repeat(4);
   const src = 'https://www.youtube.com/embed/' + HERO_VIDEO[lang];
   if ($('#hero-video').getAttribute('src') !== src) $('#hero-video').src = src;
-  typer(); renderPortfolio(); drawClients(); drawContact();
+  typer(); renderPortfolio(); drawClients(); renderFeedbacks(); drawContact();
 }
 $('#langs').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) setLang(b.dataset.l); });
 $('#burger').onclick = () => $('#mm').classList.toggle('open');
