@@ -4,13 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nero Editor — Portfólio</title>
-<meta name="description" content="Portfólio de edição de vídeo · Video editing portfolio. Gameplay, vlogs, anime, storytelling e podcast.">
-<meta name="theme-color" content="#08080a">
-
-<!-- PREVIEW DO LINK (Discord, WhatsApp, Twitter etc.)
-     Esses robôs NÃO executam JavaScript, então o texto aqui é fixo (bilíngue de propósito).
-     A imagem precisa de URL completa (com https://) e o arquivo og-image.png
-     deve ficar na mesma pasta do index.html. Se mudar o domínio, troque abaixo. -->
+<meta name="description" content="Portfólio de edição de vídeo · Video editing portfolio. Gameplay, vlogs, análise, storytelling e podcast.">
+<meta name="theme-color" content="#F5E6CC">
+<!-- PREVIEW DO LINK (Discord, WhatsApp, Twitter etc.): robôs não executam JavaScript, então o texto é fixo e bilíngue. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nero Editor">
 <meta property="og:title" content="Nero Editor — Editor de Vídeo · Video Editor">
@@ -25,785 +21,576 @@
 <meta name="twitter:image" content="https://neroeditportfolio.vercel.app/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&family=VT323&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --black:#08080a;
-    --panel:#141417;
-    --panel-2:#1c1c20;
-    --border:#2b2b30;
-    --red:#ff3b3f;
-    --red-deep:#8f1418;
-    --white:#f5f3ef;
-    --gray:#9a9aa2;
-    --radius:10px;
-    color-scheme: dark;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--black);
-    color:var(--white);
-    font-family:'Inter',system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  h1,h2,h3,.brand,.pill,.nav-links a{
-    font-family:'Space Grotesk',system-ui,sans-serif;
-  }
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
-  button{font-family:inherit;cursor:pointer;}
+:root{
+  --red:#E00000; --ink:#181818; --paper:#F5E6CC; --paper-2:#EBD8B6; --berry:#892325; --white:#FFF9F2;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif;
+  overflow-x:hidden; line-height:1.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 0  0 0 0 .13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+a{color:inherit;text-decoration:none}
+.anton{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.px{font-family:'VT323',monospace}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 
-  /* NAV */
-  .site-nav{
-    position:sticky;top:0;z-index:20;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:18px 40px;background:rgba(6,6,7,.9);backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--border);
-  }
-  .brand{font-size:20px;font-weight:700;letter-spacing:.3px;display:flex;align-items:center;gap:8px;}
-  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block;}
-  .nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
-  .nav-links a{font-size:14px;font-weight:500;color:var(--gray);transition:color .15s ease;}
-  .nav-links a:hover{color:var(--white);}
-  .nav-right{display:flex;align-items:center;gap:16px;}
-  .btn-wpp{
-    background:var(--red);color:#1a0000;padding:10px 18px;border-radius:999px;
-    font-size:14px;font-weight:700;border:none;display:inline-flex;align-items:center;gap:8px;
-  }
-  .btn-wpp svg{width:16px;height:16px;flex-shrink:0;}
-  .lang-toggle{
-    display:flex;border:1px solid var(--border);border-radius:999px;padding:3px;flex-shrink:0;
-  }
-  .lang-toggle button{
-    background:none;border:none;color:var(--gray);font-size:12px;font-weight:700;
-    padding:6px 11px;border-radius:999px;letter-spacing:.3px;
-  }
-  .lang-toggle button.active{background:var(--red);color:#1a0000;}
-  .hamburger{display:none;background:none;border:none;padding:6px;color:var(--white);}
-  .hamburger svg{width:24px;height:24px;}
-  .mobile-menu{
-    display:none;flex-direction:column;gap:0;background:var(--panel);
-    border-bottom:1px solid var(--border);
-  }
-  .mobile-menu.open{display:flex;}
-  .mobile-menu a{padding:16px 24px;border-bottom:1px solid var(--border);font-size:15px;color:var(--white);}
-  .mobile-menu .btn-wpp{margin:16px 24px;justify-content:center;}
+/* NAV */
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px}
+.soul{width:22px;height:20px;fill:var(--red);animation:beat 1.2s steps(2) infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+nav .links{display:flex;gap:26px;font-weight:600;font-size:14px}
+nav .links a:hover{color:var(--red)}
+.btn{
+  display:inline-block;background:var(--red);color:var(--paper);padding:12px 22px;font-weight:600;
+  border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s;
+}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 
-  /* HERO */
-  .hero{
-    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;
-    padding:72px 40px 80px;align-items:center;
-  }
-  .hero h1{font-size:44px;line-height:1.12;font-weight:700;margin:0 0 20px;max-width:16ch;}
-  .hero p{font-size:16px;line-height:1.6;color:var(--gray);max-width:46ch;margin:0 0 28px;}
-  .hero-ctas{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
-  .btn-primary{
-    background:var(--red);color:#1a0000;padding:14px 24px;border-radius:8px;
-    font-weight:700;font-size:15px;border:none;display:inline-flex;align-items:center;gap:8px;
-  }
-  .btn-ghost{
-    color:var(--white);font-weight:600;font-size:15px;padding:14px 6px;
-    border-bottom:1px solid var(--border);
-  }
-  .hero-media{
-    background:var(--panel);border:1px solid var(--border);border-radius:14px;
-    overflow:hidden;position:relative;aspect-ratio:16/9;
-  }
-  .hero-media iframe{
-    width:100%;height:100%;border:none;display:block;
-  }
+/* HERO */
+.hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 90px}
+.sfx{
+  position:absolute;left:-10px;top:-6px;font-family:'Anton',sans-serif;font-size:clamp(90px,16vw,200px);
+  color:var(--red);opacity:.13;transform:rotate(-8deg);white-space:nowrap;pointer-events:none;user-select:none;
+}
+.hero h1{
+  position:relative;font-size:clamp(44px,7.5vw,104px);line-height:.95;margin:0 0 26px;
+  transform:rotate(-2deg);transform-origin:left;
+}
+.hero h1 span{display:block;color:var(--red);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink)}
+.dialog{
+  position:relative;background:#000;color:#fff;border:5px solid #fff;outline:4px solid #000;
+  padding:18px 20px 18px 46px;font-size:26px;line-height:1.15;min-height:118px;max-width:520px;
+  box-shadow:8px 8px 0 var(--red);
+}
+.dialog::before{
+  content:"";position:absolute;left:16px;top:22px;width:16px;height:14px;background:var(--red);
+  clip-path:polygon(50% 100%,0 40%,0 15%,25% 0,50% 20%,75% 0,100% 15%,100% 40%);
+}
+.dialog .cur{display:inline-block;width:12px;height:22px;background:#fff;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .cta{display:flex;gap:18px;margin-top:30px;align-items:center;flex-wrap:wrap}
+.frame{position:relative;transform:rotate(2.5deg);background:var(--white);padding:12px 12px 46px;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--red)}
+.frame .ratio{aspect-ratio:16/9;background:#000}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.frame .cap{position:absolute;bottom:10px;left:14px;font-family:'VT323',monospace;font-size:22px}
+.tape{position:absolute;width:96px;height:28px;background:rgba(224,0,0,.55);border-left:2px dotted rgba(0,0,0,.25);border-right:2px dotted rgba(0,0,0,.25);z-index:2}
+.tape.a{top:-14px;left:20px;transform:rotate(-8deg)}
+.tape.b{top:-12px;right:24px;transform:rotate(7deg)}
 
-  /* PORTFOLIO */
-  section{padding:80px 40px;}
-  .section-head{max-width:60ch;margin-bottom:40px;}
-  .section-head h2{font-size:30px;margin:0 0 10px;font-weight:700;}
-  .section-head p{color:var(--gray);font-size:15px;margin:0;line-height:1.6;}
+/* MARQUEE */
+.marquee{background:var(--ink);color:var(--red);border-block:4px solid var(--ink);overflow:hidden;white-space:nowrap;transform:rotate(-1deg);margin:0 -20px}
+.marquee div{display:inline-block;padding:10px 0;font-size:30px;animation:slide 28s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
 
-  #portfolio{background:var(--panel);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-  .format-toggle{
-    display:inline-flex;background:var(--black);border:1px solid var(--border);
-    border-radius:999px;padding:4px;margin-bottom:18px;
-  }
-  .format-toggle button{
-    background:none;border:none;color:var(--gray);font-weight:600;font-size:14px;
-    padding:9px 20px;border-radius:999px;transition:background .15s ease,color .15s ease;
-  }
-  .format-toggle button.active{background:var(--red);color:#1a0000;}
-  .niche-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px;}
-  .niche-pills button{
-    background:var(--black);border:1px solid var(--border);color:var(--gray);
-    font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px;
-    transition:border-color .15s ease,color .15s ease;
-  }
-  .niche-pills button.active{color:var(--white);border-color:var(--red);}
+/* SECTIONS */
+section{padding:90px 0 40px}
+.title{font-size:clamp(40px,6vw,76px);line-height:.95;margin:0 0 8px}
+.title em{font-style:normal;color:var(--red)}
+.sub{max-width:52ch;margin:0 0 44px;color:#4a3a2a}
 
-  /* GRID DE VÍDEOS */
-  .grid{
-    display:grid;grid-template-columns:repeat(3, 1fr);gap:20px;
-  }
-  .grid.vertical-grid{
-    grid-template-columns:repeat(4, 1fr);
-  }
-  .card{
-    background:var(--black);border:1px solid var(--border);border-radius:12px;overflow:hidden;
-    display:flex;flex-direction:column;position:relative;
-  }
-  .card{background:var(--panel-2);}
-  .card .media{position:relative;width:100%;}
-  .card-info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;min-height:78px;}
-  .card-title{
-    font-family:'Space Grotesk',system-ui,sans-serif;
-    font-size:14px;font-weight:700;line-height:1.35;color:var(--white);margin:0;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-    min-height:calc(1.35em * 2);
-  }
-  .card.vertical .card-title{font-size:13px;}
-  .card-meta{font-size:12px;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .card .thumb{
-    width:100%;padding:0;border:none;color:inherit;font:inherit;
-    aspect-ratio:16/9;position:relative;display:flex;align-items:center;justify-content:center;
-    background-color:var(--panel-2);background-size:cover;background-position:center;cursor:pointer;
-  }
-  .card.vertical .thumb{aspect-ratio:9/16;}
-  .thumb-play{
-    position:absolute;width:44px;height:44px;border-radius:50%;
-    background:rgba(255,59,63,.9);
-    display:flex;align-items:center;justify-content:center;
-    transition:transform .2s ease;
-  }
-  .card:hover .thumb-play{transform:scale(1.1);}
-  .thumb-play svg{width:16px;height:16px;fill:#1a0000;margin-left:2px;}
-  .thumb-tag{
-    position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;color:var(--white);
-    background:rgba(0,0,0,.7);padding:4px 8px;border-radius:6px;z-index:2;
-  }
-  .player-container{
-    width:100%;height:100%;display:none;position:absolute;top:0;left:0;z-index:5;background:#000;
-  }
-  .player-container iframe{width:100%;height:100%;border:none;}
-  .grid-empty{grid-column:1 / -1;color:var(--gray);font-size:15px;padding:40px 0;margin:0;}
+/* PORTFOLIO */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 28px}
+.card{
+  position:relative;background:var(--white);border:3px solid var(--ink);padding:10px 10px 14px;
+  box-shadow:7px 7px 0 var(--ink);transition:transform .2s;
+}
+.card:nth-child(3n+1){transform:rotate(-1.6deg)}
+.card:nth-child(3n+2){transform:rotate(1.1deg) translateY(10px)}
+.card:nth-child(3n){transform:rotate(-.6deg)}
+.card:hover{transform:rotate(0) scale(1.03);z-index:3}
+.card:hover .boom{opacity:1;transform:rotate(-10deg) scale(1)}
+.thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:2px solid var(--ink);padding:0;cursor:pointer;background:#000 center/cover}
+.thumb::after{
+  content:"";position:absolute;inset:0;margin:auto;width:46px;height:46px;background:var(--red);border:3px solid var(--ink);
+  clip-path:none;border-radius:50%;box-shadow:3px 3px 0 var(--ink)
+}
+.thumb::before{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;z-index:2;border-left:15px solid var(--paper);border-top:9px solid transparent;border-bottom:9px solid transparent;transform:translateX(3px)}
+.thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.card h3{margin:12px 4px 2px;font-size:15px;line-height:1.3;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.card small{margin-left:4px;font-family:'VT323',monospace;font-size:19px;color:var(--berry)}
+.boom{position:absolute;top:-22px;right:-14px;font-size:34px;color:var(--red);-webkit-text-stroke:1.5px var(--ink);opacity:0;transform:rotate(-10deg) scale(.5);transition:.18s;pointer-events:none}
 
-  /* ABOUT */
-  .about{display:grid;grid-template-columns:auto 1.2fr;gap:48px;align-items:center;}
-  .about-photo{
-    width:280px;height:280px;border-radius:14px;
-    border:1px solid var(--border);
-    background-image: url('3coQc3NL_400x400.jpg'); background-size: cover; background-position: center;
-  }
-  .about-text p{font-size:15px;line-height:1.7;color:var(--gray);margin:0 0 16px;max-width:56ch;}
-  .about-text strong{color:var(--white);}
+/* CLIENTES — licença de hunter */
+.licenses{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.lic{
+  position:relative;background:linear-gradient(135deg,#2a0505,var(--ink) 55%);color:var(--paper);
+  border:3px solid var(--ink);outline:3px solid var(--red);outline-offset:-10px;padding:26px 24px 20px;
+  box-shadow:8px 8px 0 var(--berry);transition:transform .2s
+}
+.lic:nth-child(odd){transform:rotate(1deg)} .lic:nth-child(even){transform:rotate(-1deg)}
+.lic:hover{transform:rotate(0) translateY(-4px)}
+.lic .top{display:flex;justify-content:space-between;font-family:'VT323',monospace;font-size:19px;color:var(--red);margin-bottom:14px}
+.lic .row{display:flex;gap:16px;align-items:center}
+.avatar{width:74px;height:74px;flex:none;border:3px solid var(--paper);background:var(--red) center/cover;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--paper)}
+.lic h3{margin:0;font-size:26px;line-height:1}
+.lic .num{font-size:44px;line-height:1;color:var(--paper);margin-top:4px}
+.lic .num small{font-family:'VT323',monospace;font-size:20px;color:var(--red);margin-left:6px}
+.bars{margin-top:18px;height:22px;background:repeating-linear-gradient(90deg,var(--paper) 0 2px,transparent 2px 5px,var(--paper) 5px 6px,transparent 6px 10px,var(--paper) 10px 13px,transparent 13px 15px);opacity:.75}
+.note{margin-top:30px;font-family:'VT323',monospace;font-size:20px;color:var(--berry)}
 
-  /* TESTIMONIALS */
-  #testimonials{background:var(--panel);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-  .testi-card{
-    background:var(--black);border:1px solid var(--border);border-radius:12px;padding:22px;
-    display:flex;flex-direction:column;gap:14px;
-  }
-  .testi-top{display:flex;align-items:center;gap:10px;}
-  .testi-top .avatar{width:38px;height:38px;font-size:12px;border-radius:50%;background:var(--panel-2);display:flex;align-items:center;justify-content:center;color:var(--gray);border:1px solid var(--border);}
-  .testi-name{font-size:14px;font-weight:600;display:flex;align-items:center;gap:5px;}
-  .testi-name svg{width:13px;height:13px;}
-  .testi-subs{font-size:12px;color:var(--gray);}
-  .testi-quote{font-size:14px;line-height:1.55;color:var(--white);position:relative;padding-left:2px;}
-  .testi-source{font-size:11px;color:var(--gray);border-top:1px solid var(--border);padding-top:12px;}
+/* FINAL */
+.final{padding:100px 0 70px;text-align:left}
+footer{border-top:4px solid var(--ink);padding:22px 0;font-family:'VT323',monospace;font-size:20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
-  /* FINAL CTA */
-  .final-cta{text-align:left;background:var(--black);}
-  .final-cta h2{font-size:32px;margin:0 0 14px;max-width:16ch;}
-  .final-cta p{color:var(--gray);font-size:15px;margin:0 0 26px;max-width:44ch;}
-  .social-row{display:flex;gap:12px;margin-top:26px;}
-  .social-btn{
-    width:42px;height:42px;border-radius:50%;border:1px solid var(--border);
-    display:flex;align-items:center;justify-content:center;color:var(--gray);position:relative;
-  }
-  .social-btn svg{width:18px;height:18px;}
-  .social-btn.disabled{opacity:.45;}
-  .soon-tag{
-    position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);
-    font-size:10px;color:var(--gray);white-space:nowrap;
-  }
+/* filtros + paginação */
+.bar{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;justify-content:space-between;margin-top:56px;padding-top:22px;border-top:4px solid var(--ink)}
+.seg,.pager{display:flex;border:3px solid var(--ink);background:var(--white);box-shadow:4px 4px 0 var(--ink)}
+.bar button{font:600 14px 'Inter',sans-serif;color:var(--ink);background:none;border:0;padding:9px 16px;cursor:pointer}
+.seg button.on{background:var(--red);color:var(--paper)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.pills button{border:2px solid var(--ink);background:var(--paper);padding:6px 14px;font-size:13px}
+.pills button.on{background:var(--ink);color:var(--paper)}
+.pager{align-items:center}
+.pager button:hover{background:var(--red);color:var(--paper)}
+.pager span{font-size:22px;padding:0 12px;min-width:110px;text-align:center}
+.grid.vert{grid-template-columns:repeat(4,1fr)}
+.vert .thumb{aspect-ratio:9/16}
+.vert .card h3{font-size:13px}
+.empty{grid-column:1/-1;font-family:'VT323',monospace;font-size:24px}
 
-  footer{
-    padding:32px 40px;border-top:1px solid var(--border);
-    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
-  }
-  footer .brand{font-size:15px;}
-  footer small{color:var(--gray);font-size:12px;}
+/* carrossel de clientes */
+.rail{overflow-x:auto;scrollbar-width:none;padding:40px 0;margin:-40px 0}
+.rail::-webkit-scrollbar{display:none}
+.track{display:flex;gap:34px;width:max-content;padding:0 10px}
+a.lic{display:block;width:330px;flex:none;cursor:pointer}
+a.lic:hover{transform:scale(1.13) rotate(0)!important;z-index:5;box-shadow:12px 12px 0 var(--red)}
+.lic .go{margin-top:12px;font-family:'VT323',monospace;font-size:20px;color:var(--red);opacity:.55;transition:.2s}
+a.lic:hover .go{opacity:1;color:var(--paper)}
+.rbtns{display:flex;gap:12px;margin-top:34px}
+.rbtns button{width:48px;height:44px;border:3px solid var(--ink);background:var(--white);box-shadow:4px 4px 0 var(--ink);font-size:16px;cursor:pointer}
+.rbtns button:hover{background:var(--red);color:var(--paper)}
 
-  /* FLOATING WHATSAPP */
-  .float-wpp{
-    position:fixed;right:22px;bottom:22px;z-index:50;
-    background:var(--red);color:#1a0000;border:none;border-radius:999px;
-    display:flex;align-items:center;gap:8px;padding:13px 18px;font-weight:700;font-size:14px;
-    box-shadow:0 10px 24px rgba(0,0,0,.4);
-  }
-  .float-wpp svg{width:18px;height:18px;flex-shrink:0;}
+@media(max-width:860px){
+  .grid.vert{grid-template-columns:repeat(2,1fr)}
+  nav .links{display:none}
+  .hero{grid-template-columns:1fr;padding-bottom:60px}
+  .grid,.licenses{grid-template-columns:1fr}
+  .card:nth-child(n){transform:rotate(-.8deg)}
+  .frame{transform:rotate(1.2deg)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-  /* RESPONSIVO */
-  @media (max-width: 900px){
-    .grid, .grid.vertical-grid{grid-template-columns:repeat(2,1fr);}
-  }
-  @media (max-width: 768px){
-    .site-nav{padding:14px 18px;}
-    .nav-links{display:none;}
-    .nav-right .btn-wpp{display:none;}
-    .hamburger{display:flex;}
-
-    .hero{grid-template-columns:1fr;padding:36px 20px 56px;gap:32px;}
-    .hero h1{font-size:30px;}
-
-    section{padding:56px 20px;}
-    .grid, .grid.vertical-grid{grid-template-columns:1fr;}
-
-    .about{grid-template-columns:1fr;}
-    .about-photo{width:100%;max-width:280px;aspect-ratio:1/1;}
-    .testi-grid{grid-template-columns:1fr;}
-  }
+.hero h1 b{display:block;font-weight:400}
+nav .right{display:flex;align-items:center;gap:14px}
+.langs{display:flex;border:3px solid var(--ink);background:var(--white)}
+.langs button{font:700 12px 'Inter',sans-serif;border:0;background:none;padding:6px 10px;cursor:pointer;color:var(--ink)}
+.langs button.on{background:var(--red);color:var(--paper)}
+.burger{display:none;background:var(--white);border:3px solid var(--ink);padding:3px 9px;font-size:20px;cursor:pointer}
+.mm{display:none;flex-direction:column;background:var(--white);border:3px solid var(--ink);margin-bottom:12px}
+.mm.open{display:flex}.mm a{padding:14px 18px;border-bottom:2px solid var(--ink);font-weight:600}
+.about{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.polaroid{position:relative;width:290px;transform:rotate(-3deg);background:var(--white);padding:12px 12px 46px;border:3px solid var(--ink);box-shadow:9px 9px 0 var(--red)}
+.polaroid .ph{aspect-ratio:1;background:url('3coQc3NL_400x400.jpg') center/cover var(--paper-2);border:2px solid var(--ink)}
+.polaroid .cap{position:absolute;bottom:10px;left:14px;font-family:'VT323',monospace;font-size:22px}
+.about p{max-width:56ch;margin:0 0 14px;font-size:16px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.nc{position:relative;background:var(--white);border:3px solid var(--ink);padding:28px 22px 18px;box-shadow:7px 7px 0 var(--ink)}
+.nc:nth-child(1){transform:rotate(-1.4deg)}.nc:nth-child(2){transform:rotate(1deg) translateY(8px)}.nc:nth-child(3){transform:rotate(-.6deg)}
+.nc .tape{top:-13px;left:calc(50% - 48px)}
+.nc blockquote{margin:10px 0 18px;font-size:15px}
+.nc .who{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:21px}
+.nc small{display:block;font-family:'VT323',monospace;font-size:19px;color:var(--berry)}
+.stars{color:var(--red);letter-spacing:3px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.order{background:var(--white);border:3px solid var(--ink);padding:30px 28px;box-shadow:10px 10px 0 var(--red);transform:rotate(1.5deg)}
+.order h3{margin:0 0 6px;font-size:30px;line-height:1}
+.live{font-family:'VT323',monospace;font-size:21px;color:var(--berry)}
+.live::before{content:"";display:inline-block;width:10px;height:10px;background:#1f9d55;border-radius:50%;margin-right:8px;animation:blink 1.4s steps(2) infinite}
+.order .lbl{margin:20px 0 0;font-size:21px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 24px}
+.chips button{position:relative;font:600 14px 'Inter',sans-serif;padding:9px 14px 9px 32px;border:3px solid var(--ink);background:var(--paper);cursor:pointer;color:var(--ink)}
+.chips button::before{content:"";position:absolute;left:10px;top:50%;width:13px;height:12px;margin-top:-6px;background:var(--red);opacity:0;clip-path:polygon(50% 100%,0 40%,0 15%,25% 0,50% 20%,75% 0,100% 15%,100% 40%)}
+.chips button.on{background:var(--ink);color:var(--paper)}.chips button.on::before{opacity:1}
+.socials{display:flex;gap:16px;margin-top:34px}
+.sb{position:relative;width:46px;height:46px;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;opacity:.5}
+.sb svg{width:20px;height:20px}
+.sb small{position:absolute;bottom:-22px;font-family:'VT323',monospace;font-size:17px;white-space:nowrap}
+.btn.float{position:fixed;right:18px;bottom:18px;z-index:50;transition:opacity .25s,transform .25s}
+.btn.float.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+@media(max-width:860px){
+  .burger{display:block}.langs{order:-1}nav .right>.btn{display:none}
+  .about,.contact,.notes{grid-template-columns:1fr}
+  .polaroid{margin:0 auto}.order{transform:rotate(.6deg)}
+}
 </style>
 </head>
 <body>
-
-  <div id="site">
-
-    <!-- NAV -->
-    <nav class="site-nav">
-      <div class="brand"><span class="dot"></span>NERO EDITOR</div>
-      <ul class="nav-links">
-        <li><a href="#inicio" data-i18n="nav_home">Home</a></li>
-        <li><a href="#portfolio" data-i18n="nav_portfolio">Portfolio</a></li>
-        <li><a href="#sobre" data-i18n="nav_about">About</a></li>
-        <li><a href="#depoimentos" data-i18n="nav_testimonials">Testimonials</a></li>
-      </ul>
-      <div class="nav-right">
-        <div class="lang-toggle" id="lang-toggle">
-          <button data-lang="pt">PT</button>
-          <button data-lang="en" class="active">EN</button>
-        </div>
-        <a href="https://wa.me/556492216099" class="btn-wpp" target="_blank">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.3.5.6.2 1.1.1 1.5-.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>
-          <span data-i18n="nav_wpp">Chat on WhatsApp</span>
-        </a>
-        <button class="hamburger" id="btn-hamburger" aria-label="Abrir menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </nav>
-    <div class="mobile-menu" id="mobile-menu">
-      <a href="#inicio" data-i18n="nav_home">Home</a>
-      <a href="#portfolio" data-i18n="nav_portfolio">Portfolio</a>
-      <a href="#sobre" data-i18n="nav_about">About</a>
-      <a href="#depoimentos" data-i18n="nav_testimonials">Testimonials</a>
-      <a href="https://wa.me/556492216099" class="btn-wpp" target="_blank"><span data-i18n="nav_wpp">Chat on WhatsApp</span></a>
+<div class="wrap">
+  <nav>
+    <div class="brand anton"><svg class="soul" viewBox="0 0 24 22"><path d="M12 21 2.500 11.500C.5 9 1 5 4 3.600 6.600 2.400 9.600 3.400 12 6.500 14.400 3.400 17.400 2.400 20 3.600c3 1.400 3.500 5.400 1.500 7.900z"/></svg>Nero</div>
+    <div class="links"><a href="#portfolio" data-i18n="nav_portfolio"></a><a href="#clientes" data-i18n="nav_clients"></a><a href="#sobre" data-i18n="nav_about"></a><a href="#depoimentos" data-i18n="nav_testi"></a></div>
+    <div class="right">
+      <div class="langs" id="langs"><button data-l="pt">PT</button><button data-l="en">EN</button></div>
+      <a class="btn" href="https://wa.me/556492216099" target="_blank" rel="noopener" data-i18n="wpp"></a>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
     </div>
+  </nav>
+  <div class="mm" id="mm"><a href="#portfolio" data-i18n="nav_portfolio"></a><a href="#clientes" data-i18n="nav_clients"></a><a href="#sobre" data-i18n="nav_about"></a><a href="#depoimentos" data-i18n="nav_testi"></a><a href="#contato" data-i18n="wpp"></a></div>
 
-    <!-- HERO -->
-    <div class="hero" id="inicio">
+  <header class="hero" id="inicio">
+    <div class="sfx" aria-hidden="true">ゴゴゴゴ</div>
+    <div>
+      <h1 class="anton"><b data-i18n="hero_pre"></b><span id="word"></span></h1>
+      <div class="dialog px" id="dlg" aria-live="polite"><span id="dlg-text"></span><span class="cur"></span></div>
+      <div class="cta"><a class="btn" href="#portfolio" data-i18n="see"></a><span class="px" style="font-size:22px" data-i18n="years"></span></div>
+    </div>
+    <div class="frame"><span class="tape a"></span><span class="tape b"></span>
+      <div class="ratio"><iframe id="hero-video" title="Demo reel" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe></div>
+      <div class="cap">DEMO REEL ★</div></div>
+  </header>
+</div>
+
+<div class="marquee anton" aria-hidden="true"><div id="mq"></div></div>
+
+<div class="wrap">
+  <section id="portfolio">
+    <h2 class="title anton" data-i18n="port_t"></h2>
+    <p class="sub" data-i18n="port_sub"></p>
+    <div class="grid" id="grid"></div>
+    <div class="bar">
+      <div class="seg" id="seg"><button data-f="horizontal" data-i18n="horiz"></button><button data-f="vertical" data-i18n="vert"></button></div>
+      <div class="pills" id="pills"></div>
+      <div class="pager"><button id="prev" aria-label="←">◀</button><span class="px" id="pg"></span><button id="next" aria-label="→">▶</button></div>
+    </div>
+  </section>
+
+  <section id="clientes">
+    <h2 class="title anton" data-i18n="cli_t"></h2>
+    <p class="sub" data-i18n="cli_sub"></p>
+    <div class="rail" id="rail"><div class="track" id="licenses"></div></div>
+    <div class="rbtns"><button id="rprev" aria-label="←">◀</button><button id="rnext" aria-label="→">▶</button></div>
+    <p class="note" id="note"></p>
+  </section>
+
+  <section id="sobre">
+    <div class="about">
+      <div class="polaroid"><span class="tape a"></span><div class="ph"></div><div class="cap">NERO ♥</div></div>
       <div>
-        <h1 data-i18n="hero_title">Your video, cut the right way for your niche.</h1>
-        <p data-i18n="hero_text">I edit gameplay, vlogs, anime and vertical content. You send the raw footage, I send back something ready to post — with the pacing that format needs.</p>
-        <div class="hero-ctas">
-          <a href="https://wa.me/556492216099" class="btn-primary" target="_blank">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Z"/></svg>
-            <span data-i18n="nav_wpp">Chat on WhatsApp</span>
-          </a>
-          <a href="#portfolio" class="btn-ghost" data-i18n="hero_cta_secondary">See portfolio</a>
-        </div>
-      </div>
-      <div class="hero-media">
-        <iframe id="hero-video" title="General Demo Reel" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <h2 class="title anton" data-i18n="about_t"></h2>
+        <p data-i18n="about_p1"></p><p data-i18n="about_p2"></p>
+        <a class="btn" href="https://wa.me/556492216099" target="_blank" rel="noopener" data-i18n="about_cta"></a>
       </div>
     </div>
+  </section>
 
-    <!-- PORTFÓLIO -->
-    <section id="portfolio">
-      <div class="section-head">
-        <h2 data-i18n="portfolio_title">Portfolio</h2>
-        <p data-i18n="portfolio_text">A slice of what's come out of here. Filter by format and by niche.</p>
-      </div>
+  <section id="depoimentos">
+    <h2 class="title anton" data-i18n="testi_t"></h2>
+    <p class="sub" data-i18n="testi_sub"></p>
+    <div class="notes">
+      <div class="nc"><span class="tape"></span><div class="stars">★★★★★</div><blockquote data-i18n="q1"></blockquote><div class="who">Lorde Nero</div><small data-i18n="s1"></small></div>
+      <div class="nc"><span class="tape"></span><div class="stars">★★★★★</div><blockquote data-i18n="q2"></blockquote><div class="who">Mrprincejr</div><small data-i18n="s2"></small></div>
+      <div class="nc"><span class="tape"></span><div class="stars">★★★★★</div><blockquote data-i18n="q3"></blockquote><div class="who">Katreis</div><small data-i18n="s3"></small></div>
+    </div>
+  </section>
 
-      <!-- Os botões de formato e os nichos são gerados pelo script (seção 4) -->
-      <div class="format-toggle" id="format-toggle">
-        <button type="button" data-format="horizontal" data-i18n="format_horizontal">Horizontal</button>
-        <button type="button" data-format="vertical" data-i18n="format_vertical">Vertical</button>
-      </div>
-
-      <div class="niche-pills" id="niche-pills"></div>
-
-      <div class="grid" id="grid"></div>
-    </section>
-
-    <!-- SOBRE -->
-    <section id="sobre">
-      <div class="about">
-        <div class="about-photo"></div>
-        <div class="about-text">
-          <div class="section-head" style="margin-bottom:20px;">
-            <h2 data-i18n="about_title">About</h2>
-          </div>
-          <p data-i18n="about_p1"><strong>Eu sou o Nero.</strong> Edito videos para a internet a mais de 4 anos. Ja trabalhei com diversos clientes diferentes, tanto em nicho quanto tamanho.</p>
-          <p data-i18n="about_p2">Se seu nicho não está no portfolio, me chama aqui embaixo que eu te passo um exemplo especifico pra você antes de fecharmos qualquer coisa!</p>
-          <a href="https://wa.me/556492216099" class="btn-ghost" data-i18n="about_cta" target="_blank">Get in touch</a>
+  <section id="contato">
+    <div class="contact">
+      <div>
+        <h2 class="title anton" data-i18n="final_t"></h2>
+        <p class="sub" data-i18n="final_sub"></p>
+        <div class="socials">
+          <div class="sb" title="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r="1"/></svg><small data-i18n="soon"></small></div>
+          <div class="sb" title="soon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.300 2H21l-6.500 7.400L22.200 22h-6.800l-5.300-6.900L3.900 22H1.200l7-8-7.900-11h7l4.800 6.300Z"/></svg><small data-i18n="soon"></small></div>
         </div>
       </div>
-    </section>
-
-    <!-- DEPOIMENTOS -->
-    <section id="depoimentos">
-      <div class="section-head">
-        <h2 data-i18n="testi_title">What people say</h2>
-        <p data-i18n="testi_text">Straight from YT Jobs.</p>
+      <div class="order">
+        <span class="tape a"></span>
+        <h3 class="anton" data-i18n="order_t"></h3>
+        <div class="live" data-i18n="live"></div>
+        <p class="px lbl" data-i18n="type_lbl"></p>
+        <div class="chips" id="chips"></div>
+        <a class="btn" id="go" href="#" target="_blank" rel="noopener" data-i18n="go"></a>
       </div>
-      <div class="testi-grid">
-        <div class="testi-card">
-          <div class="testi-top">
-            <div class="avatar">LN</div>
-            <div>
-              <div class="testi-name">Lorde Nero <svg viewBox="0 0 24 24" fill="#ff3b3f"><path d="M12 2 14.5 8H21l-5 4 2 7-6-4.5L6 19l2-7-5-4h6.5Z"/></svg></div>
-              <div class="testi-subs" data-i18n="testi_1_subs">1.49K subscribers</div>
-            </div>
-          </div>
-          <p class="testi-quote" data-i18n="testi_1_quote">Since he became my editor my channel has grown a lot.</p>
-          <div class="testi-source">via YT Jobs</div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-top">
-            <div class="avatar">MP</div>
-            <div>
-              <div class="testi-name">Mrprincejr <svg viewBox="0 0 24 24" fill="#ff3b3f"><path d="M12 2 14.5 8H21l-5 4 2 7-6-4.5L6 19l2-7-5-4h6.5Z"/></svg></div>
-              <div class="testi-subs" data-i18n="testi_2_subs">469 subscribers</div>
-            </div>
-          </div>
-          <p class="testi-quote" data-i18n="testi_2_quote">Nero is the kind of editor who's always ready to make your video the best it can be in the shortest time possible. Even with a tight deadline and revisions along the way, he still delivers on time, with outstanding quality.</p>
-          <div class="testi-source">via YT Jobs</div>
-        </div>
-        <div class="testi-card">
-          <div class="testi-top">
-            <div class="avatar">KT</div>
-            <div>
-              <div class="testi-name">Katreis <svg viewBox="0 0 24 24" fill="#ff3b3f"><path d="M12 2 14.5 8H21l-5 4 2 7-6-4.5L6 19l2-7-5-4h6.5Z"/></svg></div>
-              <div class="testi-subs" data-i18n="testi_3_subs">254K subscribers</div>
-            </div>
-          </div>
-          <p class="testi-quote" data-i18n="testi_3_quote">Loved the service.</p>
-          <div class="testi-source">via YT Jobs</div>
-        </div>
-      </div>
-    </section>
+    </div>
+  </section>
+</div>
 
-    <!-- FINAL CTA -->
-    <section class="final-cta">
-      <h2 data-i18n="final_title">Send your material</h2>
-      <p data-i18n="final_text">Quick reply, no runaround. Message me on WhatsApp and we'll sort out format, deadline and price.</p>
-      <a href="https://wa.me/556492216099" class="btn-primary" target="_blank">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Z"/></svg>
-        <span data-i18n="nav_wpp">Chat on WhatsApp</span>
-      </a>
-      <div class="social-row">
-        <div class="social-btn disabled" title="Em breve">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
-          <span class="soon-tag" data-i18n="soon">coming soon</span>
-        </div>
-        <div class="social-btn disabled" title="Em breve">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.3 2H21l-6.5 7.4L22.2 22h-6.8l-5.3-6.9L3.9 22H1.2l7-8-7.9-11h7l4.8 6.3Z"/></svg>
-          <span class="soon-tag" data-i18n="soon">coming soon</span>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div class="brand"><span class="dot"></span>NERO EDITOR</div>
-      <small data-i18n="footer_text">© 2026 Nero Editor · video editing</small>
-    </footer>
-
-    <!-- WHATSAPP FLUTUANTE -->
-    <a href="https://wa.me/556492216099" class="float-wpp" id="float-wpp" target="_blank">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Z"/></svg>
-      <span data-i18n="float_wpp">Message me</span>
-    </a>
-
-  </div>
-
+<div class="wrap"><footer><span data-i18n="footer"></span><span data-i18n="foot2"></span></footer></div>
+<a class="btn float" href="https://wa.me/556492216099" target="_blank" rel="noopener" data-i18n="float"></a>
 
 <script>
 /* =====================================================================
-   ÍNDICE
-   1. VÍDEOS ........ onde você adiciona/remove vídeos  (EDITE AQUI)
-   2. TEXTOS ........ traduções PT / EN
-   3. ESTADO & HELPERS
-   4. PORTFÓLIO ..... filtros, grid e player
-   5. IDIOMA ........ troca de idioma
-   6. NAV MOBILE
-   7. INICIALIZAÇÃO
+   ÍNDICE: 1. VÍDEOS (edite aqui) · 2. TEXTOS PT/EN · 3. SITE
    ===================================================================== */
-
 
 /* =====================================================================
-   1. VÍDEOS
-   ---------------------------------------------------------------------
-   Cada vídeo é uma linha em VIDEOS:
-
-     { id:'ID_DO_YOUTUBE', niche:'gameplay', format:'horizontal' }
-
-   Campos:
-     id      ID do vídeo no YouTube (a parte depois de ?v= ou de /shorts/)
-     niche   um de NICHES (gameplay, vlogs, anime, storytelling, podcast, react, outros)
-     format  'horizontal' ou 'vertical'
-     pin     (opcional) pin:true deixa o vídeo sempre no começo da lista.
-             Os fixados aparecem na ordem em que você os escreveu aqui;
-             todos os outros são embaralhados a cada visita.
-     langs   (opcional) em quais idiomas o vídeo aparece: ['pt'], ['en'] ou
-             ['pt','en']. Se você NÃO colocar, aparece nos dois idiomas.
-
-   Vídeo que não é do YouTube (Vimeo, arquivo .mp4 hospedado, etc.):
-     use `embed` (URL do player) e `thumb` (URL da imagem de capa) no lugar de `id`:
-     { embed:'https://player.vimeo.com/video/123456?autoplay=1',
-       thumb:'img/capa.jpg', niche:'vlogs', format:'horizontal', langs:['en'] }
-
-   Exemplos:
-     { id:'abc123', niche:'anime', format:'vertical', pin:true }       // sempre em primeiro
-     { id:'xyz789', niche:'anime', format:'vertical', langs:['pt'] }   // só no site em português
+   1. VÍDEOS — uma linha por vídeo:
+     H('ID_YOUTUBE','nicho')   horizontal
+     V('ID_YOUTUBE','nicho')   vertical / Shorts
+   Nichos: gameplay · vlogs · anaco · storytelling · podcast · react · outros
+   (anaco = Análise e Comentário. Também vale escrever analise ou comentario.)
+   Opções no 3º campo:  {pin:true}  fica sempre no começo (os outros são embaralhados)
+                        {langs:['pt']} ou {langs:['en']}  aparece só nesse idioma
+   Ex.: H('abc123','outros',{pin:true})
    ===================================================================== */
+const HERO_VIDEO = { pt:'-M70DAdB1VY', en:'-M70DAdB1VY' };
+const NICHES = ['gameplay','vlogs','anaco','storytelling','podcast','react','outros'];
+const ALIAS  = { analise:'anaco', comentario:'anaco', anime:'anaco' };
+const VIDEOS = [];
+const H = (id, niche, o) => id && VIDEOS.push({id, niche:ALIAS[niche]||niche, format:'horizontal', ...o});
+const V = (id, niche, o) => id && VIDEOS.push({id, niche:ALIAS[niche]||niche, format:'vertical', ...o});
 
-// Vídeo do hero (demoreel). Pode ser um diferente por idioma.
-const HERO_VIDEO = {
-  pt: '-M70DAdB1VY',
-  en: '-M70DAdB1VY'
-};
+/* ---------- HORIZONTAIS ---------- */
+H('7y1zc4xLVB4','outros',{pin:true});
+H('t0mdqpOeC6s','storytelling'); H('CR1pQ_Vn6Jo','storytelling'); H('vhljKePImKQ','storytelling'); H('h4IK9U7npPk','storytelling');
+H('m81fSzFMRmc','gameplay'); H('A_IDOs39u4o','gameplay'); H('u5K801QciI8','gameplay'); H('Ydyl83zWv68','gameplay'); H('s-dthYY1mQU','gameplay');
+H('7hUfuBLI4gU','vlogs'); H('R2K3-s4ThlM','vlogs'); H('bFDzKrjvHvo','vlogs'); H('6mHPPVrp2js','vlogs'); H('3LfdvZooUdo','vlogs');
+H('XaWPPnevSHw','vlogs'); H('DmV9K_uNFXc','vlogs'); H('4tll9cV4TIs','vlogs'); H('v54JkhiTSgQ','vlogs'); H('FgP16GUatCs','vlogs');
+H('9S3RfJvOwWk','react');
+H('_MbCUv6ipDA','anaco');
+/* ---------- VERTICAIS ---------- */
+V('0hsE30-M6_k','gameplay'); V('MGFgytiIqi0','gameplay'); V('I8MYR7Y150c','gameplay'); V('wf1AglOHoPc','gameplay'); V('hZsaiaQCI3o','gameplay');
+V('3-JCOvaV3PQ','anaco'); V('axvuiXMCTsE','anaco');
+V('DkTtTPDBiVE','podcast'); V('k9nmCOjVR6c','podcast');
 
-// Ordem dos filtros de nicho. Para criar um nicho novo, adicione aqui
-// e crie a chave niche_<nome> nos dois idiomas em TEXTOS.
-const NICHES = ['gameplay', 'vlogs', 'anime', 'storytelling', 'podcast', 'react', 'outros'];
+/* Embaralha a cada visita; pin:true fica no começo na ordem em que foi escrito. */
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ORDERED = [...VIDEOS.filter(v => v.pin), ...shuffle(VIDEOS.filter(v => !v.pin))];
 
-const VIDEOS = [
-  /* ---------- HORIZONTAIS ---------- */
-  { id:'t0mdqpOeC6s',  niche:'storytelling', format:'horizontal' },
-  { id:'CR1pQ_Vn6Jo',  niche:'storytelling', format:'horizontal' },
-  { id:'m81fSzFMRmc',  niche:'gameplay',     format:'horizontal' },
-  { id:'A_IDOs39u4o',  niche:'gameplay',     format:'horizontal' },
-  { id:'u5K801QciI8',  niche:'gameplay',     format:'horizontal' },
-  { id:'Ydyl83zWv68',  niche:'gameplay',     format:'horizontal' },
-  { id:'7hUfuBLI4gU',  niche:'vlogs',        format:'horizontal' },
-  { id:'R2K3-s4ThlM',  niche:'vlogs',        format:'horizontal' },
-  { id:'bFDzKrjvHvo',  niche:'vlogs',        format:'horizontal' },
-  { id:'6mHPPVrp2js',  niche:'vlogs',        format:'horizontal' },
-  { id:'3LfdvZooUdo',  niche:'vlogs',        format:'horizontal' },
-  { id:'XaWPPnevSHw',  niche:'vlogs',        format:'horizontal' },
-  { id:'DmV9K_uNFXc',  niche:'vlogs',        format:'horizontal' },
-  { id:'4tll9cV4TIs',  niche:'vlogs',        format:'horizontal' },
-  { id:'9S3RfJvOwWk',  niche:'react',        format:'horizontal' },
-  { id:'v54JkhiTSgQ',  niche:'vlogs',        format:'horizontal' },
-  { id:'s-dthYY1mQU',  niche:'gameplay',     format:'horizontal' },
-  { id:'FgP16GUatCs',  niche:'vlogs',        format:'horizontal' },
-  { id:'_MbCUv6ipDA',  niche:'anime',        format:'horizontal' },
-  { id:'vhljKePImKQ',  niche:'storytelling', format:'horizontal' },
-  { id:'h4IK9U7npPk',  niche:'storytelling', format:'horizontal' },
-  { id:'7y1zc4xLVB4',  niche:'outros', format:'horizontal', pin:true },
-  { id:'',  niche:'outros', format:'horizontal' },
-
-
-  /* ---------- VERTICAIS ---------- */
-  { id:'0hsE30-M6_k',  niche:'gameplay', format:'vertical' },
-  { id:'3-JCOvaV3PQ',  niche:'anime',    format:'vertical' },
-  { id:'axvuiXMCTsE',  niche:'anime',    format:'vertical' },
-  { id:'MGFgytiIqi0',  niche:'gameplay', format:'vertical' },
-  { id:'I8MYR7Y150c',  niche:'gameplay', format:'vertical' },
-  { id:'wf1AglOHoPc',  niche:'gameplay', format:'vertical' },
-  { id:'DkTtTPDBiVE',  niche:'podcast',  format:'vertical' },
-  { id:'k9nmCOjVR6c',  niche:'podcast',  format:'vertical' },
-  { id:'hZsaiaQCI3o',  niche:'gameplay', format:'vertical' },
+/* ---------- CLIENTES (inscritos puxados do YouTube) ----------
+   Com chave da YouTube Data API v3 + @ do canal, nome/foto/inscritos atualizam sozinhos
+   (arredondados, em cache por 12h). Sem chave, usa o número em subs.
+   exemplo: {name:'',    handle:'@', subs:0}, */
+const YT_API_KEY = 'AIzaSyCzZaWygqFI5nSSCeQUlymBrCczTcybVVk';
+const CLIENTS = [
+  {name:'Lorde Nero', handle:'@Lordeneromc', subs:1490},
+  {name:'Mrprincejr', handle:'@mrprincejr', subs:469},
+  {name:'LollyPop',    handle:'@HeyyLollyPop', subs:0},
+  {name:'Felipe Paiva',    handle:'@Felipenpv', subs:0},
+  {name:'Irmãos Vecchi',    handle:'@irmaosvecchi', subs:0},
+  {name:'Katreis',    handle:'@katreiss', subs:254000}
 ];
 
-/* Embaralha os vídeos a cada visita.
-   Vídeos com pin:true ficam sempre no começo (na ordem em que foram escritos);
-   o resto é misturado aleatoriamente. A mistura acontece uma vez por
-   carregamento da página, então trocar de filtro/idioma não reembaralha. */
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-const PINNED         = VIDEOS.filter(v => v.pin);
-const UNPINNED       = shuffle(VIDEOS.filter(v => !v.pin));
-const ORDERED_VIDEOS = [...PINNED, ...UNPINNED];
-
-
 /* =====================================================================
-   2. TEXTOS (traduções)
+   2. TEXTOS
    ===================================================================== */
-  const i18n = {
-    pt:{
-      nav_home:"Início", nav_portfolio:"Portfólio", nav_about:"Sobre", nav_testimonials:"Depoimentos",
-      nav_wpp:"Falar no WhatsApp",
-      hero_title:"Seu vídeo, cortado do jeito certo pro seu nicho.",
-      hero_text:"Edito pra gameplay, vlog, anime e conteúdo vertical. Você manda o bruto, eu devolvo pronto — com o ritmo que aquele formato pede.",
-      hero_cta_secondary:"Ver portfólio",
-      hero_media_label:"Demoreel geral",
-      portfolio_title:"Portfólio",
-      portfolio_text:"Um recorte do que já saiu daqui. Filtra por formato e por nicho.",
-      format_horizontal:"Horizontal", format_vertical:"Vertical",
-      niche_all:"Todos", niche_gameplay:"Gameplay", niche_vlogs:"Vlogs", niche_anime:"Anime",
-      niche_storytelling:"Storytelling", niche_podcast:"Podcast", niche_react: "React", niche_outros: "Outros",
-      grid_empty:"Ainda não há vídeos nesse filtro.",
-      about_title:"Sobre",
-      about_p1:"<strong>Eu sou o Nero.</strong> Edito videos para a internet a mais de 4 anos. Ja trabalhei com diversos clientes diferentes, tanto em nicho quanto tamanho.",
-      about_p2:"Se seu nicho não está no portfolio, me chama aqui embaixo que eu te passo um exemplo especifico pra você antes de fecharmos qualquer coisa!",
-      about_cta:"Fala comigo",
-      testi_title:"O que dizem", testi_text:"Direto do YT Jobs.",
-      testi_1_subs:"1,49 mil inscritos", testi_1_quote:"Desde que virou meu editor, meu canal subiu muito.",
-      testi_2_subs:"469 inscritos", testi_2_quote:"Sempre entrega o vídeo no melhor nível possível no menor tempo. Mesmo com prazo apertado e revisão em cima da hora, sai tudo certo — com qualidade.",
-      testi_3_subs:"254 mil inscritos", testi_3_quote:"Adorei o serviço.",
-      final_title:"Manda o material",
-      final_text:"Resposta rápida, sem enrolar. Fala comigo no WhatsApp e a gente alinha o formato, o prazo e o valor.",
-      soon:"em breve",
-      footer_text:"© 2026 Nero Editor · edição de vídeo",
-      float_wpp:"Fale comigo"
-    },
-    en:{
-      nav_home:"Home", nav_portfolio:"Portfolio", nav_about:"About", nav_testimonials:"Testimonials",
-      nav_wpp:"Chat on WhatsApp",
-      hero_title:"Your video, cut the right way for your niche.",
-      hero_text:"I edit gameplay, vlogs, anime and vertical content. You send the raw footage, I send back something ready to post — with the pacing that format needs.",
-      hero_cta_secondary:"See portfolio",
-      hero_media_label:"General demo reel",
-      portfolio_title:"Portfolio",
-      portfolio_text:"A slice of what's come out of here. Filter by format and by niche.",
-      format_horizontal:"Horizontal", format_vertical:"Vertical",
-      niche_all:"All", niche_gameplay:"Gameplay", niche_vlogs:"Vlogs", niche_anime:"Anime",
-      niche_storytelling:"Storytelling", niche_podcast:"Podcast", niche_react: "React", niche_outros: "Other",
-      grid_empty:"No videos in this filter yet.",
-      about_title:"About",
-      about_p1:"<strong>I'm Nero.</strong> I edit video for the internet — YouTube, Twitch clips, vertical, whatever it takes. I've cut content for big creators and for people just starting out, and I treat both the same way: I watch the full footage before deciding what stays.",
-      about_p2:"If your niche isn't in the portfolio yet, I'll put together a demo reel for it before we close anything.",
-      about_cta:"Get in touch",
-      testi_title:"What people say", testi_text:"Straight from YT Jobs.",
-      testi_1_subs:"1.49K subscribers", testi_1_quote:"Since he became my editor my channel has grown a lot.",
-      testi_2_subs:"469 subscribers", testi_2_quote:"Nero is the kind of editor who's always ready to make your video the best it can be in the shortest time possible. Even with a tight deadline and revisions along the way, he still delivers on time, with outstanding quality.",
-      testi_3_subs:"254K subscribers", testi_3_quote:"Loved the service.",
-      final_title:"Send your material",
-      final_text:"Quick reply, no runaround. Message me on WhatsApp and we'll sort out format, deadline and price.",
-      soon:"coming soon",
-      footer_text:"© 2026 Nero Editor · video editing",
-      float_wpp:"Message me"
-    }
-  };
-
-
-/* =====================================================================
-   3. ESTADO & HELPERS
-   ===================================================================== */
-const state = {
-  lang: 'en',
-  format: 'horizontal',
-  niche: 'all'
+const L = {
+pt:{
+ nav_portfolio:'Portfólio', nav_clients:'Clientes', nav_about:'Sobre', nav_testi:'Depoimentos', wpp:'WhatsApp',
+ hero_pre:'Seu vídeo feito com', years:'< +4 anos editando >', see:'Ver portfólio',
+ lines:['* Edito seu vídeo conforme o seu nicho.','* Você manda o bruto. Eu devolvo pronto, com o ritmo que o formato pede.','* Atendo muita variedade. Seu vídeo vai ficar cheio de DETERMINAÇÃO.'],
+ words:['criatividade','carinho','capricho','profissionalismo','dinamismo','rapidez'],
+ mq:['organização','ritmo','detalhe','entrega no prazo'],
+ port_t:'Coisas que <em>eu editei</em>', port_sub:'Cada capa é uma carta colada no caderno. Passa o mouse, clica e assiste. Use as setas e os filtros embaixo para ver mais.',
+ horiz:'Horizontal', vert:'Vertical', all:'Todos', page:'PÁGINA', empty:'* Nenhum vídeo aqui ainda.',
+ n:{gameplay:'Gameplay',vlogs:'Vlogs',anaco:'Análise e Comentário',storytelling:'Storytelling',podcast:'Podcast',react:'React',outros:'Outros'},
+ cli_t:'Clientes <em>atendidos</em>', cli_sub:'Criadores que já confiaram seus vídeos a mim. Passe o mouse para parar e ver de perto, clique para abrir o canal.',
+ subs:'inscritos', view:'▶ VER CANAL ↗', cli_note:'* Dados de exemplo. Coloque a chave da API e os @ dos canais para atualizar sozinho.',
+ about_t:'Sobre <em>mim</em>',
+ about_p1:'<strong>Eu sou o Nero.</strong> Edito vídeos para a internet há mais de 4 anos. Já trabalhei com diversos clientes diferentes, tanto em nicho quanto tamanho.',
+ about_p2:'Se seu nicho não está no portfólio, me chama aqui embaixo que eu te passo um exemplo específico pra você antes de fecharmos qualquer coisa!',
+ about_cta:'Fala comigo',
+ testi_t:'O que <em>dizem</em>', testi_sub:'Direto do YT Jobs.',
+ s1:'1,49 mil inscritos · via YT Jobs', q1:'Desde que virou meu editor, meu canal subiu muito.',
+ s2:'469 inscritos · via YT Jobs', q2:'Sempre entrega o vídeo no melhor nível possível no menor tempo. Mesmo com prazo apertado e revisão em cima da hora, sai tudo certo — com qualidade.',
+ s3:'254 mil inscritos · via YT Jobs', q3:'Adorei o serviço.',
+ final_t:'Manda o <em>material.</em>', final_sub:'Resposta rápida, sem enrolar. Fala comigo no WhatsApp e a gente alinha o formato, o prazo e o valor.',
+ order_t:'Fale comigo no WhatsApp', live:'Disponível para novos projetos', type_lbl:'* Tipo de projeto:',
+ types:['Vídeo longo','Vertical / Shorts','Gameplay','Outro'], go:'♥ Conversar no WhatsApp',
+ msg:t=>`Oi Nero! Quero editar um vídeo (${t}).`, soon:'em breve',
+ footer:'© 2026 NERO EDITOR · edição de vídeo', foot2:'* você sente sua DETERMINAÇÃO.', float:'Fale comigo'},
+en:{
+ nav_portfolio:'Portfolio', nav_clients:'Clients', nav_about:'About', nav_testi:'Testimonials', wpp:'WhatsApp',
+ hero_pre:'Your video made with', years:'< 4+ years editing >', see:'See portfolio',
+ lines:['* I edit your video to fit your niche.','* You send the raw footage. I send back something ready to post, with the pacing that format needs.','* I work across lots of styles. Your video will be filled with DETERMINATION.'],
+ words:['creativity','care','polish','professionalism','energy','speed'],
+ mq:['organization','rhythm','detail','on-time delivery'],
+ port_t:'Stuff <em>I edited</em>', port_sub:'Every cover is a card pasted in the notebook. Hover, click and watch. Use the arrows and filters below to see more.',
+ horiz:'Horizontal', vert:'Vertical', all:'All', page:'PAGE', empty:'* No videos here yet.',
+ n:{gameplay:'Gameplay',vlogs:'Vlogs',anaco:'Analysis & Commentary',storytelling:'Storytelling',podcast:'Podcast',react:'React',outros:'Other'},
+ cli_t:'Clients <em>served</em>', cli_sub:'Creators who already trusted me with their videos. Hover to pause and zoom in, click to open the channel.',
+ subs:'subscribers', view:'▶ VIEW CHANNEL ↗', cli_note:'* Sample data. Add the API key and the channel @ handles to update automatically.',
+ about_t:'About <em>me</em>',
+ about_p1:"<strong>I'm Nero.</strong> I edit video for the internet — YouTube, Twitch clips, vertical, whatever it takes. I've cut content for big creators and for people just starting out, and I treat both the same way: I watch the full footage before deciding what stays.",
+ about_p2:"If your niche isn't in the portfolio yet, I'll put together a demo reel for it before we close anything.",
+ about_cta:'Get in touch',
+ testi_t:'What people <em>say</em>', testi_sub:'Straight from YT Jobs.',
+ s1:'1.49K subscribers · via YT Jobs', q1:'Since he became my editor my channel has grown a lot.',
+ s2:'469 subscribers · via YT Jobs', q2:"Nero is the kind of editor who's always ready to make your video the best it can be in the shortest time possible. Even with a tight deadline and revisions along the way, he still delivers on time, with outstanding quality.",
+ s3:'254K subscribers · via YT Jobs', q3:'Loved the service.',
+ final_t:'Send your <em>material.</em>', final_sub:"Quick reply, no runaround. Message me on WhatsApp and we'll sort out format, deadline and price.",
+ order_t:'Talk to me on WhatsApp', live:'Available for new projects', type_lbl:'* Project type:',
+ types:['Long-form','Vertical / Shorts','Gameplay','Other'], go:'♥ Chat on WhatsApp',
+ msg:t=>`Hi Nero! I'd like a video edited (${t}).`, soon:'coming soon',
+ footer:'© 2026 NERO EDITOR · video editing', foot2:'* you feel your DETERMINATION.', float:'Message me'}
 };
 
-const $  = (selector) => document.querySelector(selector);
-const $$ = (selector) => document.querySelectorAll(selector);
-const t  = (key) => i18n[state.lang][key] ?? key;
-
-const PLAY_ICON = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-
-const getThumbUrl = (video) => video.thumb || `https://img.youtube.com/vi/${video.id}/hqdefault.jpg`;
-const getEmbedUrl = (video) => video.embed || `https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`;
-
-// Vídeos do idioma atual (sem `langs` = aparece em todos os idiomas)
-// Usa ORDERED_VIDEOS: fixados primeiro, resto embaralhado
-const videosForCurrentLang = () =>
-  ORDERED_VIDEOS.filter(video => !video.langs || video.langs.includes(state.lang));
-
-
 /* =====================================================================
-   4. PORTFÓLIO
+   3. SITE
    ===================================================================== */
-const formatToggle = $('#format-toggle');
-const nichePills   = $('#niche-pills');
-const grid         = $('#grid');
+const $ = q => document.querySelector(q), $$ = q => document.querySelectorAll(q);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const st = {lang:'en', format:'horizontal', niche:'all', page:0, type:0};
+const wordIdx = Math.floor(Math.random() * 6);
+const T = () => L[st.lang];
+const PER = {horizontal:6, vertical:4};
+const BOOMS = ['ドン!','ゴッ!','バァン!'];
+const grid = $('#grid');
 
-function closeAllPlayers() {
-  $$('.player-container').forEach(player => {
-    player.style.display = 'none';
-    player.innerHTML = '';
-  });
+/* --- diálogo digitando --- */
+let typeTok = 0;
+function typer() {
+  const tok = ++typeTok, el = $('#dlg-text'), lines = T().lines; let l = 0, c = 0;
+  if (reduce) { el.textContent = lines[0]; return; }
+  (function tick() {
+    if (tok !== typeTok) return;
+    const s = lines[l];
+    if (c <= s.length) { el.textContent = s.slice(0, c++); setTimeout(tick, 38); }
+    else setTimeout(() => { l = (l + 1) % lines.length; c = 0; tick(); }, 2200);
+  })();
 }
 
-function renderFormatButtons() {
-  formatToggle.querySelectorAll('button').forEach(btn =>
-    btn.classList.toggle('active', btn.dataset.format === state.format));
-}
-
-function renderNichePills(availableNiches) {
-  const niches = ['all', ...availableNiches];
-  nichePills.innerHTML = niches.map(niche => `
-    <button type="button" data-niche="${niche}" class="${niche === state.niche ? 'active' : ''}">
-      ${t('niche_' + niche)}
-    </button>`).join('');
-}
-
-/* ---------- Título + canal automáticos (YouTube oEmbed) ----------
-   Busca o título e o nome do canal pelo id do vídeo. Guarda no navegador
-   (localStorage) pra não buscar de novo a cada visita. Se falhar (vídeo
-   privado/removido), o card mostra só o nicho. */
-const META_KEY = 'nero_yt_meta_v1';
-const META = (() => { try { return JSON.parse(localStorage.getItem(META_KEY)) || {}; } catch { return {}; } })();
-const META_PENDING = {};
-
-const esc = (str) => String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function saveMeta() {
-  try { localStorage.setItem(META_KEY, JSON.stringify(META)); } catch {}
-}
-
-function metaLine(video) {
-  const m = META[video.id];
-  const parts = [t('niche_' + video.niche)];
-  if (m && m.author) parts.push(m.author);
-  return parts.join(' · ');
-}
-
+/* --- portfólio: títulos/canal automáticos (oEmbed + cache) --- */
+const META = (() => { try { return JSON.parse(localStorage.getItem('nero_meta_v1')) || {}; } catch { return {}; } })();
 function applyMeta(id) {
-  const m = META[id];
-  if (!m) return;
-  $$('.card[data-vid="' + id + '"]').forEach(card => {
-    const video = VIDEOS.find(v => v.id === id);
-    card.querySelector('.card-title').textContent = m.title || '';
-    if (video) card.querySelector('.card-meta').textContent = metaLine(video);
+  const m = META[id]; if (!m) return;
+  grid.querySelectorAll(`[data-id="${id}"]`).forEach(c => {
+    c.querySelector('h3').textContent = m.title;
+    c.querySelector('small').textContent = T().n[c.dataset.n] + ' · ' + m.author;
   });
 }
-
-function fetchMeta(video) {
-  const id = video.id;
-  if (!id || META[id] || META_PENDING[id]) return;
-  META_PENDING[id] = true;
-  const url = 'https://www.youtube.com/oembed?format=json&url=' +
-              encodeURIComponent('https://www.youtube.com/watch?v=' + id);
-  fetch(url)
+function fetchMeta(id) {
+  if (META[id]) return applyMeta(id);
+  fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
     .then(r => r.ok ? r.json() : Promise.reject())
-    .then(d => {
-      META[id] = { title: d.title, author: d.author_name };
-      saveMeta();
-      applyMeta(id);
-    })
-    .catch(() => {})
-    .finally(() => { delete META_PENDING[id]; });
+    .then(d => { META[id] = {title:d.title, author:d.author_name}; try { localStorage.setItem('nero_meta_v1', JSON.stringify(META)); } catch {} applyMeta(id); })
+    .catch(() => {});
 }
-
-function renderCard(video) {
-  const m = META[video.id];
-  return `
-    <div class="card ${video.format}" data-vid="${video.id || ''}">
-      <div class="media">
-        <button type="button" class="thumb" data-embed="${getEmbedUrl(video)}"
-                style="background-image:url('${getThumbUrl(video)}')">
-          <span class="thumb-tag">${t('niche_' + video.niche)}</span>
-          <span class="thumb-play">${PLAY_ICON}</span>
-        </button>
-        <div class="player-container"></div>
-      </div>
-      <div class="card-info">
-        <p class="card-title">${m ? esc(m.title) : ''}</p>
-        <div class="card-meta">${esc(metaLine(video))}</div>
-      </div>
-    </div>`;
-}
-
 function renderPortfolio() {
-  // Vídeos do idioma + formato atuais
-  const pool = videosForCurrentLang().filter(video => video.format === state.format);
-
-  // Só mostra nichos que têm vídeo nesse idioma/formato
-  const availableNiches = NICHES.filter(niche => pool.some(video => video.niche === niche));
-  if (state.niche !== 'all' && !availableNiches.includes(state.niche)) state.niche = 'all';
-
-  const visible = pool.filter(video => state.niche === 'all' || video.niche === state.niche);
-
-  renderFormatButtons();
-  renderNichePills(availableNiches);
-  grid.classList.toggle('vertical-grid', state.format === 'vertical');
-  grid.innerHTML = visible.length
-    ? visible.map(renderCard).join('')
-    : `<p class="grid-empty">${t('grid_empty')}</p>`;
-
-  // busca título/canal dos que ainda não temos (os visíveis primeiro)
-  visible.forEach(fetchMeta);
+  const t = T();
+  const pool = ORDERED.filter(v => v.format === st.format && (!v.langs || v.langs.includes(st.lang)));
+  const niches = NICHES.filter(n => pool.some(v => v.niche === n));
+  if (st.niche !== 'all' && !niches.includes(st.niche)) st.niche = 'all';
+  const list = pool.filter(v => st.niche === 'all' || v.niche === st.niche);
+  const pages = Math.max(1, Math.ceil(list.length / PER[st.format]));
+  st.page = (st.page + pages) % pages;
+  const slice = list.slice(st.page * PER[st.format], (st.page + 1) * PER[st.format]);
+  grid.className = 'grid' + (st.format === 'vertical' ? ' vert' : '');
+  grid.innerHTML = slice.length ? slice.map((v, i) => `
+    <article class="card" data-id="${v.id}" data-n="${v.niche}">
+      <span class="boom anton">${BOOMS[i % 3]}</span>
+      <button class="thumb" type="button" aria-label="Play" style="background-image:url('https://img.youtube.com/vi/${v.id}/hqdefault.jpg')"></button>
+      <h3>&nbsp;</h3><small>${t.n[v.niche]}</small>
+    </article>`).join('') : `<p class="empty">${t.empty}</p>`;
+  $$('#seg button').forEach(b => b.classList.toggle('on', b.dataset.f === st.format));
+  $('#pills').innerHTML = ['all', ...niches].map(n => `<button type="button" data-n="${n}" class="${n === st.niche ? 'on' : ''}">${n === 'all' ? t.all : t.n[n]}</button>`).join('');
+  $('#pg').textContent = `${t.page} ${st.page + 1}/${pages}`;
+  slice.forEach(v => fetchMeta(v.id));
 }
-
-formatToggle.addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-format]');
-  if (!btn) return;
-  state.format = btn.dataset.format;
-  renderPortfolio();
+grid.addEventListener('click', e => {
+  const b = e.target.closest('.thumb'); if (!b) return;
+  b.innerHTML = `<iframe src="https://www.youtube.com/embed/${b.closest('.card').dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
 });
+$('#seg').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { st.format = b.dataset.f; st.page = 0; renderPortfolio(); } });
+$('#pills').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { st.niche = b.dataset.n; st.page = 0; renderPortfolio(); } });
+$('#prev').onclick = () => { st.page--; renderPortfolio(); };
+$('#next').onclick = () => { st.page++; renderPortfolio(); };
 
-nichePills.addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-niche]');
-  if (!btn) return;
-  state.niche = btn.dataset.niche;
-  renderPortfolio();
-});
-
-// Clicar na capa troca ela pelo player, dentro do próprio card
-grid.addEventListener('click', (e) => {
-  const thumb = e.target.closest('.thumb');
-  if (!thumb) return;
-  closeAllPlayers();
-  const player = thumb.parentElement.querySelector('.player-container');
-  player.innerHTML = `<iframe src="${thumb.dataset.embed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-  player.style.display = 'block';
-});
-
-
-/* =====================================================================
-   5. IDIOMA
-   ===================================================================== */
-const heroVideo = $('#hero-video');
-
-function renderHeroVideo() {
-  const url = `https://www.youtube.com/embed/${HERO_VIDEO[state.lang]}`;
-  if (heroVideo.getAttribute('src') !== url) heroVideo.src = url;   // evita recarregar se for o mesmo vídeo
-  heroVideo.title = t('hero_media_label');
+/* --- clientes: dados + carrossel --- */
+const fmtSubs = n => st.lang === 'pt'
+  ? (n >= 1e6 ? (n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1}) + ' mi' : n >= 1000 ? (n/1000).toLocaleString('pt-BR',{maximumSignificantDigits:3}) + ' mil' : String(n))
+  : (n >= 1e6 ? (n/1e6).toLocaleString('en-US',{maximumFractionDigits:1}) + 'M' : n >= 1000 ? (n/1000).toLocaleString('en-US',{maximumSignificantDigits:3}) + 'K' : String(n));
+async function loadChannel(c) {
+  if (!YT_API_KEY || !c.handle) return;
+  const cleanHandle = c.handle.replace(/^@+/, '');
+  const k = 'nero_ch_' + cleanHandle;
+  try { const ch = JSON.parse(localStorage.getItem(k) || 'null'); if (ch && Date.now() - ch.t < 12*36e5) return Object.assign(c, ch.d); } catch {}
+  try {
+    const r = await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&forHandle=' + encodeURIComponent(cleanHandle) + '&key=' + YT_API_KEY);
+    const it = (await r.json()).items?.[0]; if (!it) return;
+    const d = {subs:+it.statistics.subscriberCount, name:it.snippet.title, avatar:it.snippet.thumbnails.default.url};
+    Object.assign(c, d);
+    try { localStorage.setItem(k, JSON.stringify({t:Date.now(), d})); } catch {}
+  } catch {}
 }
+const R = {pos:0, paused:false, nudge:0, n:0, resume:0};
+function drawClients() {
+  const t = T();
+  const url = c => c.handle ? 'https://www.youtube.com/' + (c.handle.startsWith('@') ? c.handle : '@' + c.handle) : 'https://www.youtube.com/results?search_query=' + encodeURIComponent(c.name);
+  const one = (c, i) => `
+    <a class="lic" href="${url(c)}" target="_blank" rel="noopener">
+      <div class="top"><span>HUNTER LICENSE</span><span>Nº ${String(i+1).padStart(4,'0')}</span></div>
+      <div class="row">
+        <div class="avatar anton" ${c.avatar ? `style="background-image:url('${esc(c.avatar)}')"` : ''}>${c.avatar ? '' : esc(c.name[0])}</div>
+        <div><h3 class="anton">${esc(c.name)}</h3><div class="num anton">${fmtSubs(c.subs)}<small>${t.subs}</small></div></div>
+      </div>
+      <div class="bars"></div><div class="go">${t.view}</div>
+    </a>`;
+  const copies = Math.max(2, Math.ceil(2600 / (CLIENTS.length * 364)));
+  $('#licenses').innerHTML = Array.from({length:copies}, () => CLIENTS.map(one).join('')).join('');
+  $('#note').textContent = YT_API_KEY ? '' : t.cli_note;
+  R.n = CLIENTS.length;
+}
+(function railInit() {
+  const rail = $('#rail'), hold = ms => { R.paused = true; clearTimeout(R.resume); if (ms) R.resume = setTimeout(() => R.paused = false, ms); };
+  rail.addEventListener('mouseenter', () => hold());
+  rail.addEventListener('mouseleave', () => { R.paused = false; });
+  rail.addEventListener('touchstart', () => hold(), {passive:true});
+  rail.addEventListener('touchend', () => hold(3500), {passive:true});
+  rail.addEventListener('scroll', () => { if (R.paused && Math.abs(R.nudge) < .5) R.pos = rail.scrollLeft; });
+  $('#rprev').onclick = () => R.nudge -= 360;
+  $('#rnext').onclick = () => R.nudge += 360;
+  (function loop() {
+    const cards = rail.querySelectorAll('.lic');
+    if (R.n && cards.length > R.n) {
+      const d = R.nudge * .12; R.nudge -= d;
+      const move = (R.paused || reduce ? 0 : .6) + d;
+      if (move) {
+        const w = cards[R.n].offsetLeft - cards[0].offsetLeft;
+        R.pos += move; if (R.pos >= w) R.pos -= w; if (R.pos < 0) R.pos += w;
+        rail.scrollLeft = R.pos;
+      }
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
 
+/* --- contato: chips preenchem a mensagem do WhatsApp --- */
+function drawContact() {
+  const t = T();
+  $('#chips').innerHTML = t.types.map((x, i) => `<button type="button" data-i="${i}" class="${i === st.type ? 'on' : ''}">${x}</button>`).join('');
+  $('#go').href = 'https://wa.me/556492216099?text=' + encodeURIComponent(t.msg(t.types[st.type]));
+}
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { st.type = +b.dataset.i; drawContact(); } });
+
+/* --- idioma --- */
 function setLang(lang) {
-  state.lang = lang;
-
-  $$('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (i18n[lang][key] !== undefined) el.innerHTML = i18n[lang][key];
-  });
-  $$('#lang-toggle button').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === lang));
+  st.lang = lang;
+  const t = T();
+  $$('[data-i18n]').forEach(el => { if (t[el.dataset.i18n] !== undefined) el.innerHTML = t[el.dataset.i18n]; });
+  $$('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
-
-  renderHeroVideo();
-  renderPortfolio();   // refaz o grid com os vídeos e textos do novo idioma
+  const w = t.words[wordIdx], we = $('#word');
+  we.textContent = w + '.'; we.style.fontSize = Math.min(1, 15 / (w.length + 1)) + 'em';
+  $('#mq').textContent = (t.words.concat(t.mq).map(x => x.toUpperCase()).join(' ★ ') + ' ★ ゴゴゴゴ ★ ').repeat(4);
+  const src = 'https://www.youtube.com/embed/' + HERO_VIDEO[lang];
+  if ($('#hero-video').getAttribute('src') !== src) $('#hero-video').src = src;
+  typer(); renderPortfolio(); drawClients(); drawContact();
 }
+$('#langs').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) setLang(b.dataset.l); });
+$('#burger').onclick = () => $('#mm').classList.toggle('open');
+$$('#mm a').forEach(a => a.addEventListener('click', () => $('#mm').classList.remove('open')));
 
-$('#lang-toggle').addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-lang]');
-  if (btn) setLang(btn.dataset.lang);
-});
+/* esconde o botão flutuante quando o cartão do WhatsApp (ou o rodapé) aparece */
+(function () {
+  const fl = $('.float'), seen = new Set();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    fl.classList.toggle('hide', seen.size > 0);
+  });
+  io.observe($('.order')); io.observe($('footer'));
+})();
 
-
-/* =====================================================================
-   6. NAV MOBILE
-   ===================================================================== */
-$('#btn-hamburger').addEventListener('click', () => $('#mobile-menu').classList.toggle('open'));
-
-
-/* =====================================================================
-   7. INICIALIZAÇÃO
-   ===================================================================== */
-const browserLang = navigator.language || navigator.userLanguage || '';
-setLang(browserLang.startsWith('pt') ? 'pt' : 'en');
-
-// Pré-carrega título/canal dos demais vídeos pra troca de filtro ficar instantânea
-ORDERED_VIDEOS.forEach(fetchMeta);
+setLang((navigator.language || '').startsWith('pt') ? 'pt' : 'en');
+Promise.all(CLIENTS.map(loadChannel)).then(drawClients);
+ORDERED.forEach(v => fetchMeta(v.id));
 </script>
 </body>
 </html>
