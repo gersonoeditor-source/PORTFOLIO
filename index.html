@@ -127,10 +127,11 @@ section{padding:90px 0 40px}
 .lic:hover{transform:rotate(0) translateY(-4px)}
 .lic .top{display:flex;justify-content:space-between;font-family:'VT323',monospace;font-size:19px;color:var(--red);margin-bottom:14px}
 .lic .row{display:flex;gap:16px;align-items:center}
+.lic .row > div:last-child{min-width:0;flex:1}
 .avatar{width:74px;height:74px;flex:none;border:3px solid var(--paper);background:var(--red) center/cover;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--paper)}
-.lic h3{margin:0;font-size:26px;line-height:1}
-.lic .num{font-size:44px;line-height:1;color:var(--paper);margin-top:4px}
-.lic .num small{font-family:'VT323',monospace;font-size:20px;color:var(--red);margin-left:6px}
+.lic h3{margin:0;font-size:26px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lic .num{font-size:38px;line-height:1;color:var(--paper);margin-top:4px;white-space:nowrap}
+.lic .num small{font-family:'VT323',monospace;font-size:19px;color:var(--red);margin-left:6px}
 .bars{margin-top:18px;height:22px;background:repeating-linear-gradient(90deg,var(--paper) 0 2px,transparent 2px 5px,var(--paper) 5px 6px,transparent 6px 10px,var(--paper) 10px 13px,transparent 13px 15px);opacity:.75}
 .note{margin-top:30px;font-family:'VT323',monospace;font-size:20px;color:var(--berry)}
 
@@ -158,7 +159,7 @@ footer{border-top:4px solid var(--ink);padding:22px 0;font-family:'VT323',monosp
 .rail{overflow-x:auto;scrollbar-width:none;padding:40px 0;margin:-40px 0}
 .rail::-webkit-scrollbar{display:none}
 .track{display:flex;gap:34px;width:max-content;padding:0 10px}
-a.lic{display:block;width:330px;flex:none;cursor:pointer}
+a.lic{display:block;width:380px;flex:none;cursor:pointer}
 a.lic:hover{transform:scale(1.13) rotate(0)!important;z-index:5;box-shadow:12px 12px 0 var(--red)}
 .lic .go{margin-top:12px;font-family:'VT323',monospace;font-size:20px;color:var(--red);opacity:.55;transition:.2s}
 a.lic:hover .go{opacity:1;color:var(--paper)}
@@ -356,7 +357,9 @@ const ORDERED = [...VIDEOS.filter(v => v.pin), ...shuffle(VIDEOS.filter(v => !v.
 /* ---------- CLIENTES (inscritos puxados do YouTube) ----------
    Com chave da YouTube Data API v3 + @ do canal, nome/foto/inscritos atualizam sozinhos
    (arredondados, em cache por 12h). Sem chave, usa o número em subs.
-   exemplo: {name:'',    handle:'@', subs:0}, */
+   Exemplo:
+   {name:'Nome Fallback', handle:'@CanalExemplo', subs:1000}
+   (também funciona sem o @: handle:'CanalExemplo') */
 const YT_API_KEY = 'AIzaSyCzZaWygqFI5nSSCeQUlymBrCczTcybVVk';
 const CLIENTS = [
   {name:'Lorde Nero', handle:'@Lordeneromc', subs:1490},
@@ -523,7 +526,7 @@ function drawClients() {
       </div>
       <div class="bars"></div><div class="go">${t.view}</div>
     </a>`;
-  const copies = Math.max(2, Math.ceil(2600 / (CLIENTS.length * 364)));
+  const copies = Math.max(2, Math.ceil(2600 / (CLIENTS.length * 414)));
   $('#licenses').innerHTML = Array.from({length:copies}, () => CLIENTS.map(one).join('')).join('');
   $('#note').textContent = YT_API_KEY ? '' : t.cli_note;
   R.n = CLIENTS.length;
@@ -535,8 +538,8 @@ function drawClients() {
   rail.addEventListener('touchstart', () => hold(), {passive:true});
   rail.addEventListener('touchend', () => hold(3500), {passive:true});
   rail.addEventListener('scroll', () => { if (R.paused && Math.abs(R.nudge) < .5) R.pos = rail.scrollLeft; });
-  $('#rprev').onclick = () => R.nudge -= 360;
-  $('#rnext').onclick = () => R.nudge += 360;
+  $('#rprev').onclick = () => R.nudge -= 414;
+  $('#rnext').onclick = () => R.nudge += 414;
   (function loop() {
     const cards = rail.querySelectorAll('.lic');
     if (R.n && cards.length > R.n) {
