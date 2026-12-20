@@ -457,7 +457,7 @@ const $ = q => document.querySelector(q), $$ = q => document.querySelectorAll(q)
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const st = {lang:'en', format:'horizontal', niche:'all', page:0, type:0};
-const wordIdx = Math.floor(Math.random() * 6);
+const wordIdx = Math.floor(Math.random() * 5);
 const T = () => L[st.lang];
 const PER = {horizontal:6, vertical:4};
 const BOOMS = ['ドン!','ゴッ!','バァン!'];
