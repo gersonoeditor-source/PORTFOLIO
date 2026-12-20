@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
 <title>Nero Editor — Portfólio</title>
 <meta name="description" content="Portfólio de edição de vídeo · Video editing portfolio. Gameplay, vlogs, análise, storytelling e podcast.">
 <meta name="theme-color" content="#F5E6CC">
@@ -25,10 +27,11 @@
 <style>
 :root{
   --red:#E00000; --ink:#181818; --paper:#F5E6CC; --paper-2:#EBD8B6; --berry:#892325; --white:#FFF9F2;
-  color-scheme: light;
+  color-scheme: light only;
+  forced-color-adjust: none;
 }
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0;color-scheme:light only;forced-color-adjust:none}
 body{
   background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif;
   overflow-x:hidden; line-height:1.5;
@@ -174,6 +177,10 @@ a.lic:hover .go{opacity:1;color:var(--paper)}
   .grid,.licenses{grid-template-columns:1fr}
   .card:nth-child(n){transform:rotate(-.8deg)}
   .frame{transform:rotate(1.2deg)}
+  .bar{flex-direction:column;align-items:center;gap:18px}
+  .seg{width:fit-content}
+  .pills{width:100%;flex:none;justify-content:center;gap:8px}
+  .pager{width:fit-content}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
